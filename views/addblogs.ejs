@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Add Blog</title>
+
+    <!-- Common styles -->
+    <%- include("./partials/style.ejs") %>
+</head>
+<body>
+
+    <!-- Top navigation bar -->
+    <%- include("./partials/topbar.ejs") %>
+
+    <div class="blogcontainer">
+        <!-- <h2>Create New Blog</h2> -->
+
+        <form class="blogform" action="/createblog" method="POST">
+            <input
+                class="bloginput"
+                type="text"
+                name="title"
+                placeholder="Enter blog title"
+                required
+            />
+
+            <textarea
+                class="bloginput"
+                name="body"
+                placeholder="Write your blog content here..."
+                rows="6"
+                required
+            ></textarea>
+
+            <button class="blogbtn" type="submit">
+                Add Blog
+            </button>
+        </form>
+    </div>
+
+</body>
+</html>

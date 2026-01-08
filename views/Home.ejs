@@ -1,0 +1,75 @@
+<html>
+
+<head>
+    <title>Home</title>
+    <%- include("./partials/style.ejs") %>
+</head>
+
+<body>
+    <%- include("./partials/topbar.ejs") %>
+        <!-- sorting Blogs -->
+        <div class="sort-section">
+            <label for="sort">Sort by:</label>
+
+            <select id="sort" onchange="location = this.value">
+                <option value="/?page=1&sort=title" <%=sort==='title' ? 'selected' : '' %>>
+                    Title
+                </option>
+
+                <option value="/?page=1&sort=createdAt" <%=sort==='createdAt' ? 'selected' : '' %>>
+                    Date
+                </option>
+            </select>
+        </div>
+
+        <div class="pagination">
+            <% for (let i=1; i <=pages; i++) { %>
+                <a href="/?page=<%= i %>&sort=<%= sort %>" class="<%= currentPage === i ? 'active' : '' %>">
+                    <%= i %>
+                </a>
+                <% } %>
+        </div>
+
+        <div class="blog-list">
+            <% if (blogData && blogData.length> 0) { %>
+
+                <% blogData.forEach(blog=> { %>
+                    <div class="blog-card">
+                        <h3>
+                            <%= blog.title %>
+                        </h3>
+
+                        <p class="blog-body">
+                            <%= blog.body.length> 200
+                                ? blog.body.substring(0, 200) + "..."
+                                : blog.body
+                                %>
+                        </p>
+
+                        <div class="blog-footer">
+                            <small>
+                                Created on:
+                                <%= blog.createdAt ? new Date(blog.createdAt).toLocaleDateString() : "N/A" %>
+                            </small>
+                        </div>
+                    </div>
+                    <% }) %>
+
+                        <% } else { %>
+
+                            <p class="empty-message">No blogs found. Click "Add Blog +" to create one.</p>
+
+                            <% } %>
+        </div>
+
+        <div class="pagination">
+            <% for (let i=1; i <=pages; i++) { %>
+                <a href="/?page=<%= i %>&sort=<%= sort %>" class="<%= currentPage === i ? 'active' : '' %>">
+                    <%= i %>
+                </a>
+                <% } %>
+        </div>
+
+</body>
+
+</html>

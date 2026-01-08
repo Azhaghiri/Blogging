@@ -1,0 +1,17 @@
+<div class="top-bar">
+    <%- include("./style.ejs") %>
+    <div class="tabs">
+        <div class="tab"><a href="/home">Home</a></div>
+        <div class="tab"><a href="/myblogs">My Blogs</a></div>
+        <% if(isAuthentication){ %>
+            <div class="tab"><a href="/addblog">Add Blog</a></div>
+        <% } %>
+    </div>
+    <div class="logout">
+        <% if(isAuthentication){ %>
+            <a href="/logout" id="logoutButton" class="tab">Logout</a>
+        <% } else { %>
+            <a id="loginButton" href="/login" class="tab">Login</a>
+        <% } %>
+    </div>
+</div>

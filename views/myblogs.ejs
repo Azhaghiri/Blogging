@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>My Blogs</title>
+
+    <!-- Common styles -->
+    <%- include("./partials/style.ejs") %>
+</head>
+
+<body>
+
+    <!-- Top navigation bar -->
+    <%- include("./partials/topbar.ejs") %>
+
+        <div class="page-header">
+            <h2>My Blogs</h2>
+            <a class="addBlogBtn" href="/addblog">Add Blog +</a>
+        </div>
+
+        <div class="blog-list">
+
+            <% if (blogs && blogs.length> 0) { %>
+
+                <% blogs.forEach(blog=> { %>
+                    <div class="blog-card">
+                        <h3>
+                            <%= blog.title %>
+                        </h3>
+
+                        <p class="blog-body">
+                            <%= blog.body.length> 200
+                                ? blog.body.substring(0, 200) + "..."
+                                : blog.body
+                                %>
+                        </p>
+
+                        <div class="blog-footer">
+                            <small>
+                                Created on:
+                                <%= blog.createdAt ? new Date(blog.createdAt).toLocaleDateString() : "N/A" %>
+                            </small>
+                        </div>
+                        <div>
+                          <a class="edit-btn" href="/editblog/<%= blog._id %>">Edit</a>
+                          <a class="delete-btn" href="/deleteblog/<%= blog._id %>">Delete</a>
+                        </div>
+                    </div>
+                    <% }) %>
+
+                        <% } else { %>
+
+                            <p class="empty-message">No blogs found. Click "Add Blog +" to create one.</p>
+
+                            <% } %>
+
+        </div>
+
+</body>
+
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Edit Blog</title>
+
+    <!-- Common styles -->
+    <%- include("./partials/style.ejs") %>
+</head>
+<body>
+
+    <!-- Top navigation bar -->
+    <%- include("./partials/topbar.ejs") %>
+
+    <h2 style="text-align: center;">Edit Blog</h2>
+    <div class="blogcontainer">
+
+        <form class="blogform" action="/editblog/<%= blog._id %>" method="POST">
+
+            <input
+                class="bloginput"
+                type="text"
+                name="title"
+                value="<%= blog.title %>"
+                required
+            />
+
+            <textarea
+                class="bloginput"
+                name="body"
+                rows="6"
+                required
+            ><%= blog.body %></textarea>
+
+            <div class="form-actions">
+                <button class="blogbtn" type="submit">
+                    Update Blog
+                </button>
+
+                <a class="cancel-btn" href="/myblogs">
+                    Cancel
+                </a>
+            </div>
+        </form>
+    </div>
+
+</body>
+</html>
